@@ -1,0 +1,13 @@
+ID;Nachname;Vorname;Geburtsdatum;Klasse;Dateiname
+103;Himbeere;Hanna;17.11.2014;5a;Himbeere_Hanna.jpg
+109;Wolkenstein;Wilma;11.05.2014;5a;Wolkenstein_Wilma.jpg
+110;Tintenfass;Tom;18.10.2015;5a;Tintenfass_Tom.jpg
+112;Marzipan;Moritz;11.09.2015;5b;Marzipan_Moritz.jpg
+114;Fliederbusch;Finn;25.07.2015;5b;Fliederbusch_Finn.jpg
+116;Kirschkern;Kai;15.05.2015;5b;Kirschkern_Kai.jpg
+118;Brombeere;Ben;05.03.2015;5b;Brombeere_Ben.jpg
+120;Schneeflocke;Selma;19.01.2015;5b;Schneeflocke_Selma.jpg
+122;Windrad;Wanja;12.12.2013;6a;Windrad_Wanja.jpg
+124;Butterblume;Bo;26.10.2013;6a;Butterblume_Bo.jpg
+127;Knobelbecher;Knut;23.01.2013;6a;Knobelbecher_Knut.jpg
+129;Zuckerwatte;Zora;13.11.2013;6a;Zuckerwatte_Zora.jpg

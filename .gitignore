@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+release/
+*.local
+.DS_Store
+
+# Lokale Arbeitsordner (nicht im Repo)
+screenshots-tmp/
+
+# Dateien der Gesichtserkennung: werden per scripts/copy-mediapipe-wasm.mjs (postinstall/build)
+# aus @mediapipe/tasks-vision und vendor/mediapipe/ erzeugt. Das Modell selbst liegt in vendor/.
+public/mediapipe/
+
+
+# Enviroment Dateien
+.env

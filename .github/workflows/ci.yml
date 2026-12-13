@@ -1,0 +1,38 @@
+name: CI
+
+# Qualitäts-Gates: Format, Lint, Abhängigkeitsgraph, Typprüfung, Tests mit Coverage, Build.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Die Prüfungen lesen nur; das Token braucht keine Schreibrechte.
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Das Token wird nach dem Checkout nicht gebraucht und soll nicht in .git liegen bleiben.
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - name: Format
+        run: npm run format:check
+      - name: Lint
+        run: npm run lint
+      - name: Abhängigkeitsgraph (keine Zyklen, keine Importe aus features/ in stores/ und shared/)
+        run: npm run check:graph
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Tests (mit Coverage-Schwelle für Services)
+        run: npm run test:coverage
+      - name: Build
+        run: npm run build

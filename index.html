@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Meldet dem WebView beide Farbschemata => native Controls/Scrollbars
+         folgen dem OS bereits vor dem ersten Paint. -->
+    <meta name="color-scheme" content="light dark" />
+    <title>SVWS Foto</title>
+    <!--
+      Kritisches CSS gegen den "weißen Blitz":
+      Der leere WebView ist standardmäßig weiß. Diese Regeln färben den
+      Hintergrund SOFORT (bevor Vite/Vue/PrimeVue laden). Der Hintergrund folgt
+      der Klasse .dark am <html>, die das Skript unten früh setzt – so passt
+      die Farbe zur GESPEICHERTEN Wahl, nicht nur zum OS. Werte aus dem Hintergrund
+      der SVWS-Apps (ADR 0017), damit der Übergang unsichtbar ist.
+    -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #edfbf4; /* --bg-a hell */
+      }
+      html.dark,
+      html.dark body {
+        background: #091c19; /* --bg-a dunkel => kein heller Blitz */
+      }
+    </style>
+    <script>
+      // Frühzeitig (vor dem ersten Paint) die gespeicherte Theme-Wahl anwenden.
+      // Muss zur Logik in shared/composables/useTheme.ts passen (Schlüssel/Klasse).
+      (function () {
+        try {
+          var mode = localStorage.getItem('dark-mode') || localStorage.getItem('svws-theme') || 'system';
+          var dark =
+            mode === 'dark' ||
+            (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (dark) document.documentElement.classList.add('dark');
+        } catch (e) {
+          /* localStorage/matchMedia nicht verfügbar => heller Standard. */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <!--
+      Optionale Vorbelegung von Serveradresse und Schema durch die SVWS-Tools (deren ADR 002):
+      setzt window.SVWS_TOOLS_CONFIG. Fehlt die Datei (eigenständiger Betrieb, Desktop-App),
+      bleibt es bei den eigenen Standardwerten.
+    -->
+    <script src="../start/svws-tools-config.js"></script>
+    <script type="module" src="/src/app/main.ts"></script>
+  </body>
+</html>

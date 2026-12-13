@@ -1,0 +1,17 @@
+{
+  "bezeichnung1": "Fantasie-Gesamtschule Musterstadt",
+  "schulNr": 999001,
+  "idSchuljahresabschnitt": 2,
+  "abschnitte": [
+    {
+      "id": 1,
+      "schuljahr": 2025,
+      "abschnitt": 2
+    },
+    {
+      "id": 2,
+      "schuljahr": 2026,
+      "abschnitt": 1
+    }
+  ]
+}
