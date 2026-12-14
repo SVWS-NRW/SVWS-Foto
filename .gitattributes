@@ -1,0 +1,11 @@
+* text=auto eol=lf
+
+# Binärdateien nie umwandeln
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.icns binary
+*.tflite binary
+*.wasm binary
+*.mjpeg binary

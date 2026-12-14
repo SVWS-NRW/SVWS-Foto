@@ -1,0 +1,268 @@
+/* =============================================================================
+   Design-System der SVWS-Apps (ADR 0017) für SVWS Foto
+   -----------------------------------------------------------------------------
+   Die Farben stehen als eigene CSS-Variablen unter ":root" (hell) und
+   ":root.dark" (dunkel) — keine Abhängigkeit von PrimeVue-internen Tokens.
+   Die Namen ohne Präfix (--accent, --surface, --app-*) sind die gemeinsame
+   Tokenliste aller SVWS-Apps; was nur SVWS Foto braucht, trägt das Präfix
+   --foto-.
+
+   Daneben die Details, die eine native Desktop-App von einer Website
+   unterscheiden: Desktop-Dichte (14px-Basis), schlanke Scrollleisten, kein
+   Markieren von UI-Text, knappe Schatten.
+   ============================================================================ */
+
+:root {
+  /* --- Gemeinsame Tokens der SVWS-Apps (ADR 0017) -------------------------- */
+  --accent: #059669;
+  --accent-hover: #047857;
+  --bg-a: #edfbf4;
+  --bg-b: #f0fdf9;
+  --surface: #ffffff;
+  --app-bg: #f8fafc;
+  --app-accent: #059669;
+  --app-ink: #1e293b;
+  --app-border: #cbd5e1;
+
+  /* PrimeVue-Primärfarbe fest auf Emerald. */
+  --p-primary-color: #059669;
+  --p-primary-hover-color: #047857;
+
+  /* --- SVWS-Foto-Tokens ---------------------------------------------------- */
+  /* Schrift auf dem Akzent (Fortschrittsbalken). */
+  --foto-accent-ink: #ffffff;
+  /* Zurückgenommener Text: Hinweise, Beschriftungen, Zähler. */
+  --foto-muted: #64748b;
+  /* Platzhalter-Silhouette ohne Foto. */
+  --foto-placeholder: #94a3b8;
+  /* Werkzeug- und Statusleiste: leicht vom Inhalt abgesetzt. */
+  --foto-chrome-bg: #f1f5f9;
+  --foto-chrome-border: #cbd5e1;
+  /* Knapper Schatten wie bei einem nativen Fenster; der zweite Wert ist die
+     feine Kante, die den Rand auch auf dunklem Grund sichtbar hält. */
+  --foto-shadow-raised: 0 4px 12px rgba(0, 0, 0, 0.18), 0 0 0 1px var(--app-border);
+
+  /* Fachliche Farbsemantik — bewusst unabhängig vom Akzent (wie die
+     Notenfarben in SVWS-Prognos). */
+  --foto-ok: #22c55e; /* zugeordnet, gespeichert, Einwilligung liegt vor */
+  --foto-ok-ink: #16a34a; /* Haken als Symbol auf hellem Grund */
+  --foto-selected-bg: #dcfce7; /* Zeilenauswahl und Ablageziel beim Ziehen */
+  --foto-selected-ink: #052e16;
+  --foto-edited: #f97316; /* Foto wurde bearbeitet */
+  --foto-warning: #f97316;
+  --foto-link: #facc15; /* Verknüpfung Foto ↔ Zeile (pulsierend) */
+  --foto-pending: #eab308; /* Einwilligung nicht abgefragt */
+  --foto-danger: #ef4444; /* kein Foto, Entkoppeln, Fehler */
+  --foto-stage: #1f2937; /* Bühne hinter dem Zuschnitt */
+
+  color-scheme: light;
+
+  /* Desktop-Dichte: 14px lesen sich auf dem Desktop kompakter als die 16px
+     eines Web-Layouts, ohne die Zugänglichkeit zu opfern. */
+  font-size: 14px;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:root.dark {
+  --accent: #34d399;
+  --accent-hover: #6ee7b7;
+  --bg-a: #091c19;
+  --bg-b: #0c1a14;
+  --surface: #142b25;
+  --app-bg: #0d201c;
+  --app-accent: #34d399;
+  --app-ink: #f1f5f9;
+  --app-border: #2a4040;
+
+  --p-primary-color: #34d399;
+  --p-primary-hover-color: #6ee7b7;
+
+  --foto-accent-ink: #022c22;
+  --foto-muted: #94a3b8;
+  --foto-placeholder: #58756d;
+  --foto-chrome-bg: #0d201c;
+  --foto-chrome-border: #2a4040;
+  --foto-shadow-raised: 0 4px 12px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--app-border);
+
+  /* Die Auswahl bleibt auch im Dunkeln hell — Schriftfarbe gehört dazu. */
+  --foto-ok-ink: #4ade80;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  /* Emerald-Hintergrund der SVWS-Apps; im Dunkelmodus über die
+     :root.dark-Variablen. Der allererste Anstrich (bevor JS lädt) steht in
+     index.html, damit kein weißer Blitz entsteht. */
+  background:
+    radial-gradient(circle at 10% 20%, rgba(5, 150, 105, 0.1), transparent 38%),
+    radial-gradient(circle at 90% 15%, rgba(15, 143, 143, 0.1), transparent 30%),
+    linear-gradient(140deg, var(--bg-a), var(--bg-b));
+  color: var(--app-ink);
+
+  /* Kein Gummiband-/Overscroll-Effekt – wirkt sonst wie eine scrollende Seite. */
+  overscroll-behavior: none;
+}
+
+/* --- Native Pfeile in Zahlenfeldern ausblenden (ADR 0017) -------------------
+   Sie lassen sich per accent-color nicht zuverlässig färben. */
+input[type='number'] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+/* --- "App statt Website": UI-Text nicht markierbar ------------------------
+   Desktop-Apps lassen Beschriftungen/Buttons nicht wie Fließtext markieren.
+   Die Auswahl ist global aus und nur für echte Eingaben wieder an. */
+:root {
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+input,
+textarea,
+[contenteditable='true'],
+.p-inputtext,
+.p-textarea,
+.p-inputnumber-input {
+  -webkit-user-select: text;
+  user-select: text;
+  cursor: auto;
+}
+
+/* Bilder nicht als Datei aus dem Fenster ziehbar (Foto-Kacheln!). */
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* =============================================================================
+   Scrollleisten – schlank und zum Erscheinungsbild passend
+   ============================================================================ */
+
+/* Firefox / Standard */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--foto-placeholder) transparent;
+}
+
+/* Chromium (Electron) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--foto-placeholder);
+  border-radius: 8px;
+  /* transparenter Rand + background-clip => schwebender, schlanker Griff */
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--foto-muted);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* =============================================================================
+   Native Desktop-Dichte & flache Optik
+   -----------------------------------------------------------------------------
+   Web-UIs sind luftig und "schweben" auf Schatten. Desktop-Programme sind
+   dichter und flächig. Layout-nahe Regeln für Werkzeug- und Statusleiste
+   stehen in deren Komponenten.
+   ============================================================================ */
+
+/* Sehr dichte Tabellenzeilen – native Listen (Explorer, Mail) zeigen viele
+   schmale Zeilen. */
+.p-datatable-table {
+  font-size: 0.85rem;
+}
+.p-datatable-thead > tr > th {
+  padding-block: 0.2rem;
+  padding-inline: 0.5rem;
+  line-height: 1.2;
+}
+.p-datatable-tbody > tr > td {
+  padding-block: 0.05rem;
+  padding-inline: 0.5rem;
+  line-height: 1.2;
+}
+/* Icons/Badges in den Zellen nicht höher als der Text werden lassen, sonst
+   diktieren sie die Zeilenhöhe. */
+.p-datatable-tbody > tr > td .pi {
+  font-size: 0.85rem;
+  vertical-align: middle;
+}
+
+/* Kompaktere Menü-/Kontextmenü-Einträge (native Menüs sind schmaler). */
+.p-menu-item-content,
+.p-contextmenu .p-menuitem-content {
+  padding-block: 0.15rem;
+}
+
+/* Overlays: knapper Schatten statt großem Web-Schlagschatten. */
+.p-dialog,
+.p-menu,
+.p-contextmenu,
+.p-popover,
+.p-select-overlay,
+.p-multiselect-overlay {
+  box-shadow: var(--foto-shadow-raised);
+}
+
+/* --- Dialog-Schließen-Button: schlicht & flach ---------------------------
+   Statt des runden Vollton-Buttons mit Fokus-Glow nur ein dezentes graues X,
+   bei Hover/Fokus ein zarter Kreis. `!important`, um das Aura-Default sicher
+   zu überschreiben. */
+.p-dialog-close-button {
+  /* Quadratisch => der 50%-Radius ergibt einen echten Kreis (kein Oval). */
+  width: 1.75rem !important;
+  height: 1.75rem !important;
+  padding: 0 !important;
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--foto-muted) !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 50% !important;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.p-dialog-close-button:hover,
+.p-dialog-close-button:focus-visible {
+  /* Zarter Kreis aus der Textfarbe – hell auf dunkel, dunkel auf hell. */
+  background: color-mix(in srgb, var(--app-ink) 12%, transparent) !important;
+  color: var(--app-ink) !important;
+  outline: none !important;
+}

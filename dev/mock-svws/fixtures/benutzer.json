@@ -1,0 +1,49 @@
+{
+  "benutzer": {
+    "id": 1,
+    "anzeigename": "Demo Benutzer",
+    "istAdmin": false,
+    "kompetenzen": [11, 12, 21, 22, 31]
+  },
+  "kompetenzen": [
+    {
+      "id": 11,
+      "gruppe_id": 1,
+      "bezeichnung": "Anzeigen"
+    },
+    {
+      "id": 12,
+      "gruppe_id": 1,
+      "bezeichnung": "Ändern"
+    },
+    {
+      "id": 21,
+      "gruppe_id": 2,
+      "bezeichnung": "Anzeigen"
+    },
+    {
+      "id": 22,
+      "gruppe_id": 2,
+      "bezeichnung": "Ändern"
+    },
+    {
+      "id": 31,
+      "gruppe_id": 3,
+      "bezeichnung": "Anzeigen"
+    }
+  ],
+  "kompetenzgruppen": [
+    {
+      "id": 1,
+      "bezeichnung": "Schüler Individualdaten"
+    },
+    {
+      "id": 2,
+      "bezeichnung": "Lehrerdaten"
+    },
+    {
+      "id": 3,
+      "bezeichnung": "Schule Stammdaten"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "klassen": [
+    {
+      "id": 1,
+      "kuerzel": "5a",
+      "beschreibung": "Klasse 5a"
+    },
+    {
+      "id": 2,
+      "kuerzel": "5b",
+      "beschreibung": "Klasse 5b"
+    },
+    {
+      "id": 3,
+      "kuerzel": "6a",
+      "beschreibung": "Klasse 6a"
+    }
+  ],
+  "jahrgaenge": [
+    {
+      "id": 1,
+      "kuerzel": "05",
+      "bezeichnung": "Jahrgang 5",
+      "istSichtbar": true
+    },
+    {
+      "id": 2,
+      "kuerzel": "06",
+      "bezeichnung": "Jahrgang 6",
+      "istSichtbar": true
+    }
+  ],
+  "kurse": [
+    {
+      "id": 1,
+      "kuerzel": "KU-A",
+      "istSichtbar": true
+    },
+    {
+      "id": 2,
+      "kuerzel": "MU-B",
+      "istSichtbar": true
+    }
+  ],
+  "status": [
+    {
+      "id": 1,
+      "kuerzel": "A",
+      "text": "aktiv"
+    },
+    {
+      "id": 2,
+      "kuerzel": "B",
+      "text": "beurlaubt"
+    },
+    {
+      "id": 3,
+      "kuerzel": "E",
+      "text": "ehemalig"
+    }
+  ]
+}

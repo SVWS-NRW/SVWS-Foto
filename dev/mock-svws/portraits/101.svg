@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320" width="240" height="320">
+<rect width="240" height="320" fill="#cfe3f6"/>
+
+<path d="M30 320 Q34 224 120 214 Q206 224 210 320Z" fill="#3a6ea5"/>
+<rect x="104" y="176" width="32" height="42" rx="12" fill="#f1c9a5"/>
+<ellipse cx="120" cy="118" rx="52" ry="62" fill="#f1c9a5"/>
+<path d="M70 104 Q72 52 120 50 Q168 52 170 104 Q150 78 120 80 Q90 78 70 104Z" fill="#3b2a20"/>
+<circle cx="100" cy="120" r="6" fill="#2b2b33"/><circle cx="140" cy="120" r="6" fill="#2b2b33"/>
+<circle cx="102" cy="118" r="2" fill="#fff"/><circle cx="142" cy="118" r="2" fill="#fff"/>
+<path d="M104 150 Q120 164 136 150" stroke="#7a3b3b" stroke-width="4" fill="none" stroke-linecap="round"/>
+<circle cx="88" cy="140" r="7" fill="#e58f8f" opacity="0.35"/><circle cx="152" cy="140" r="7" fill="#e58f8f" opacity="0.35"/>
+<text x="120" y="308" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#ffffff" opacity="0.85">Zeichnung</text>
+</svg>

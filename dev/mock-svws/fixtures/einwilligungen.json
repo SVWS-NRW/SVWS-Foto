@@ -1,0 +1,750 @@
+{
+  "arten": [
+    {
+      "id": 1,
+      "bezeichnung": "Verwendung Foto",
+      "schluessel": "FOTO_SCHUELER",
+      "idPersonTyp": 2
+    },
+    {
+      "id": 2,
+      "bezeichnung": "Veröffentlichung in der Schülerzeitung",
+      "schluessel": "SCHUELERZEITUNG",
+      "idPersonTyp": 2
+    },
+    {
+      "id": 3,
+      "bezeichnung": "Nutzung der Lernplattform",
+      "schluessel": "LERNPLATTFORM",
+      "idPersonTyp": 2
+    },
+    {
+      "id": 4,
+      "bezeichnung": "Verwendung Foto (Kollegium)",
+      "schluessel": "FOTO_KOLLEGIUM",
+      "idPersonTyp": 1
+    },
+    {
+      "id": 5,
+      "bezeichnung": "Veröffentlichung auf der Schulwebseite",
+      "schluessel": "WEBSEITE",
+      "idPersonTyp": 1
+    }
+  ],
+  "schueler": {
+    "101": [
+      {
+        "idSchueler": 101,
+        "idEinwilligungsart": 1,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 101,
+        "idEinwilligungsart": 2,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 101,
+        "idEinwilligungsart": 3,
+        "status": true,
+        "abgefragt": true
+      }
+    ],
+    "102": [
+      {
+        "idSchueler": 102,
+        "idEinwilligungsart": 1,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 102,
+        "idEinwilligungsart": 2,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 102,
+        "idEinwilligungsart": 3,
+        "status": false,
+        "abgefragt": true
+      }
+    ],
+    "103": [
+      {
+        "idSchueler": 103,
+        "idEinwilligungsart": 1,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 103,
+        "idEinwilligungsart": 2,
+        "status": false,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 103,
+        "idEinwilligungsart": 3,
+        "status": true,
+        "abgefragt": true
+      }
+    ],
+    "104": [
+      {
+        "idSchueler": 104,
+        "idEinwilligungsart": 1,
+        "status": false,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 104,
+        "idEinwilligungsart": 2,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 104,
+        "idEinwilligungsart": 3,
+        "status": true,
+        "abgefragt": true
+      }
+    ],
+    "105": [
+      {
+        "idSchueler": 105,
+        "idEinwilligungsart": 1,
+        "status": false,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 105,
+        "idEinwilligungsart": 2,
+        "status": false,
+        "abgefragt": false
+      },
+      {
+        "idSchueler": 105,
+        "idEinwilligungsart": 3,
+        "status": false,
+        "abgefragt": false
+      }
+    ],
+    "106": [
+      {
+        "idSchueler": 106,
+        "idEinwilligungsart": 1,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 106,
+        "idEinwilligungsart": 2,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 106,
+        "idEinwilligungsart": 3,
+        "status": true,
+        "abgefragt": true
+      }
+    ],
+    "107": [
+      {
+        "idSchueler": 107,
+        "idEinwilligungsart": 1,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 107,
+        "idEinwilligungsart": 2,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 107,
+        "idEinwilligungsart": 3,
+        "status": false,
+        "abgefragt": false
+      }
+    ],
+    "108": [
+      {
+        "idSchueler": 108,
+        "idEinwilligungsart": 1,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 108,
+        "idEinwilligungsart": 2,
+        "status": false,
+        "abgefragt": false
+      },
+      {
+        "idSchueler": 108,
+        "idEinwilligungsart": 3,
+        "status": true,
+        "abgefragt": true
+      }
+    ],
+    "109": [
+      {
+        "idSchueler": 109,
+        "idEinwilligungsart": 1,
+        "status": false,
+        "abgefragt": false
+      },
+      {
+        "idSchueler": 109,
+        "idEinwilligungsart": 2,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 109,
+        "idEinwilligungsart": 3,
+        "status": false,
+        "abgefragt": true
+      }
+    ],
+    "110": [
+      {
+        "idSchueler": 110,
+        "idEinwilligungsart": 1,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 110,
+        "idEinwilligungsart": 2,
+        "status": false,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 110,
+        "idEinwilligungsart": 3,
+        "status": true,
+        "abgefragt": true
+      }
+    ],
+    "111": [
+      {
+        "idSchueler": 111,
+        "idEinwilligungsart": 1,
+        "status": false,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 111,
+        "idEinwilligungsart": 2,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 111,
+        "idEinwilligungsart": 3,
+        "status": true,
+        "abgefragt": true
+      }
+    ],
+    "112": [
+      {
+        "idSchueler": 112,
+        "idEinwilligungsart": 1,
+        "status": false,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 112,
+        "idEinwilligungsart": 2,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 112,
+        "idEinwilligungsart": 3,
+        "status": false,
+        "abgefragt": false
+      }
+    ],
+    "113": [
+      {
+        "idSchueler": 113,
+        "idEinwilligungsart": 1,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 113,
+        "idEinwilligungsart": 2,
+        "status": false,
+        "abgefragt": false
+      },
+      {
+        "idSchueler": 113,
+        "idEinwilligungsart": 3,
+        "status": true,
+        "abgefragt": true
+      }
+    ],
+    "114": [
+      {
+        "idSchueler": 114,
+        "idEinwilligungsart": 1,
+        "status": false,
+        "abgefragt": false
+      },
+      {
+        "idSchueler": 114,
+        "idEinwilligungsart": 2,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 114,
+        "idEinwilligungsart": 3,
+        "status": true,
+        "abgefragt": true
+      }
+    ],
+    "115": [
+      {
+        "idSchueler": 115,
+        "idEinwilligungsart": 1,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 115,
+        "idEinwilligungsart": 2,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 115,
+        "idEinwilligungsart": 3,
+        "status": true,
+        "abgefragt": true
+      }
+    ],
+    "116": [
+      {
+        "idSchueler": 116,
+        "idEinwilligungsart": 1,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 116,
+        "idEinwilligungsart": 2,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 116,
+        "idEinwilligungsart": 3,
+        "status": false,
+        "abgefragt": true
+      }
+    ],
+    "117": [
+      {
+        "idSchueler": 117,
+        "idEinwilligungsart": 1,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 117,
+        "idEinwilligungsart": 2,
+        "status": false,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 117,
+        "idEinwilligungsart": 3,
+        "status": false,
+        "abgefragt": false
+      }
+    ],
+    "118": [
+      {
+        "idSchueler": 118,
+        "idEinwilligungsart": 1,
+        "status": false,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 118,
+        "idEinwilligungsart": 2,
+        "status": false,
+        "abgefragt": false
+      },
+      {
+        "idSchueler": 118,
+        "idEinwilligungsart": 3,
+        "status": true,
+        "abgefragt": true
+      }
+    ],
+    "119": [
+      {
+        "idSchueler": 119,
+        "idEinwilligungsart": 1,
+        "status": false,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 119,
+        "idEinwilligungsart": 2,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 119,
+        "idEinwilligungsart": 3,
+        "status": true,
+        "abgefragt": true
+      }
+    ],
+    "120": [
+      {
+        "idSchueler": 120,
+        "idEinwilligungsart": 1,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 120,
+        "idEinwilligungsart": 2,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 120,
+        "idEinwilligungsart": 3,
+        "status": true,
+        "abgefragt": true
+      }
+    ],
+    "121": [
+      {
+        "idSchueler": 121,
+        "idEinwilligungsart": 1,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 121,
+        "idEinwilligungsart": 2,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 121,
+        "idEinwilligungsart": 3,
+        "status": true,
+        "abgefragt": true
+      }
+    ],
+    "122": [
+      {
+        "idSchueler": 122,
+        "idEinwilligungsart": 1,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 122,
+        "idEinwilligungsart": 2,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 122,
+        "idEinwilligungsart": 3,
+        "status": false,
+        "abgefragt": false
+      }
+    ],
+    "123": [
+      {
+        "idSchueler": 123,
+        "idEinwilligungsart": 1,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 123,
+        "idEinwilligungsart": 2,
+        "status": false,
+        "abgefragt": false
+      },
+      {
+        "idSchueler": 123,
+        "idEinwilligungsart": 3,
+        "status": false,
+        "abgefragt": true
+      }
+    ],
+    "124": [
+      {
+        "idSchueler": 124,
+        "idEinwilligungsart": 1,
+        "status": false,
+        "abgefragt": false
+      },
+      {
+        "idSchueler": 124,
+        "idEinwilligungsart": 2,
+        "status": false,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 124,
+        "idEinwilligungsart": 3,
+        "status": true,
+        "abgefragt": true
+      }
+    ],
+    "125": [
+      {
+        "idSchueler": 125,
+        "idEinwilligungsart": 1,
+        "status": false,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 125,
+        "idEinwilligungsart": 2,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 125,
+        "idEinwilligungsart": 3,
+        "status": true,
+        "abgefragt": true
+      }
+    ],
+    "126": [
+      {
+        "idSchueler": 126,
+        "idEinwilligungsart": 1,
+        "status": false,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 126,
+        "idEinwilligungsart": 2,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 126,
+        "idEinwilligungsart": 3,
+        "status": true,
+        "abgefragt": true
+      }
+    ],
+    "127": [
+      {
+        "idSchueler": 127,
+        "idEinwilligungsart": 1,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 127,
+        "idEinwilligungsart": 2,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 127,
+        "idEinwilligungsart": 3,
+        "status": false,
+        "abgefragt": false
+      }
+    ],
+    "128": [
+      {
+        "idSchueler": 128,
+        "idEinwilligungsart": 1,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 128,
+        "idEinwilligungsart": 2,
+        "status": false,
+        "abgefragt": false
+      },
+      {
+        "idSchueler": 128,
+        "idEinwilligungsart": 3,
+        "status": true,
+        "abgefragt": true
+      }
+    ],
+    "129": [
+      {
+        "idSchueler": 129,
+        "idEinwilligungsart": 1,
+        "status": false,
+        "abgefragt": false
+      },
+      {
+        "idSchueler": 129,
+        "idEinwilligungsart": 2,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 129,
+        "idEinwilligungsart": 3,
+        "status": true,
+        "abgefragt": true
+      }
+    ],
+    "130": [
+      {
+        "idSchueler": 130,
+        "idEinwilligungsart": 1,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 130,
+        "idEinwilligungsart": 2,
+        "status": true,
+        "abgefragt": true
+      },
+      {
+        "idSchueler": 130,
+        "idEinwilligungsart": 3,
+        "status": false,
+        "abgefragt": true
+      }
+    ]
+  },
+  "lehrer": {
+    "201": [
+      {
+        "idLehrer": 201,
+        "idEinwilligungsart": 4,
+        "istZugestimmt": true,
+        "istAbgefragt": true
+      },
+      {
+        "idLehrer": 201,
+        "idEinwilligungsart": 5,
+        "istZugestimmt": true,
+        "istAbgefragt": true
+      }
+    ],
+    "202": [
+      {
+        "idLehrer": 202,
+        "idEinwilligungsart": 4,
+        "istZugestimmt": true,
+        "istAbgefragt": true
+      },
+      {
+        "idLehrer": 202,
+        "idEinwilligungsart": 5,
+        "istZugestimmt": true,
+        "istAbgefragt": true
+      }
+    ],
+    "203": [
+      {
+        "idLehrer": 203,
+        "idEinwilligungsart": 4,
+        "istZugestimmt": true,
+        "istAbgefragt": true
+      },
+      {
+        "idLehrer": 203,
+        "idEinwilligungsart": 5,
+        "istZugestimmt": true,
+        "istAbgefragt": true
+      }
+    ],
+    "204": [
+      {
+        "idLehrer": 204,
+        "idEinwilligungsart": 4,
+        "istZugestimmt": false,
+        "istAbgefragt": true
+      },
+      {
+        "idLehrer": 204,
+        "idEinwilligungsart": 5,
+        "istZugestimmt": false,
+        "istAbgefragt": true
+      }
+    ],
+    "205": [
+      {
+        "idLehrer": 205,
+        "idEinwilligungsart": 4,
+        "istZugestimmt": true,
+        "istAbgefragt": true
+      },
+      {
+        "idLehrer": 205,
+        "idEinwilligungsart": 5,
+        "istZugestimmt": true,
+        "istAbgefragt": true
+      }
+    ],
+    "206": [
+      {
+        "idLehrer": 206,
+        "idEinwilligungsart": 4,
+        "istZugestimmt": true,
+        "istAbgefragt": true
+      },
+      {
+        "idLehrer": 206,
+        "idEinwilligungsart": 5,
+        "istZugestimmt": true,
+        "istAbgefragt": true
+      }
+    ],
+    "207": [
+      {
+        "idLehrer": 207,
+        "idEinwilligungsart": 4,
+        "istZugestimmt": false,
+        "istAbgefragt": false
+      },
+      {
+        "idLehrer": 207,
+        "idEinwilligungsart": 5,
+        "istZugestimmt": false,
+        "istAbgefragt": false
+      }
+    ],
+    "208": [
+      {
+        "idLehrer": 208,
+        "idEinwilligungsart": 4,
+        "istZugestimmt": true,
+        "istAbgefragt": true
+      },
+      {
+        "idLehrer": 208,
+        "idEinwilligungsart": 5,
+        "istZugestimmt": true,
+        "istAbgefragt": true
+      }
+    ]
+  }
+}
