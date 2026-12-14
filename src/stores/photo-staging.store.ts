@@ -5,6 +5,7 @@ import { PhotoSelectionService } from '@/shared/services/photo-selection.service
 import { useStudentListStore } from './student-list.store';
 import { useTeacherListStore } from './teacher-list.store';
 import { usePersonModeStore } from './person-mode.store';
+import { pulseTimer } from './pulse-timer';
 import type { PhotoTileViewModel } from '@/shared/types/photo-tile.types';
 import type { PhotoStagingState, PulseOrigin } from '@/shared/types/photo-staging.types';
 import type { PersonEintrag } from '@/shared/types/domain.types';
@@ -15,10 +16,6 @@ import type { PersonEintrag } from '@/shared/types/domain.types';
  * diesen Store kennen — ein Feature-Import wäre ein Zyklus.
  */
 export const WEBCAM_DRAG_TYPE = 'application/x-webcam-capture';
-
-/** Zeitgeber, der den Puls nach 5 Durchläufen (5 × 0,5 s) wieder ausblendet. */
-let pulseTimer: ReturnType<typeof setTimeout> | undefined;
-const PULSE_DURATION_MS = 2500;
 
 const staging = new PhotoStagingService();
 const selection = new PhotoSelectionService();
@@ -67,6 +64,14 @@ export const usePhotoStagingStore = defineStore('photoStaging', {
     unassignedCount: (state): number => staging.countByStatus(state.tiles, 'unassigned'),
   },
   actions: {
+    /**
+     * Verwirft den gesamten Arbeitsstand samt laufendem Puls — beim Abmelden,
+     * damit keine Zuordnung oder Löschmarkierung in die nächste Sitzung gerät.
+     */
+    reset(): void {
+      pulseTimer.cancel();
+      this.$reset();
+    },
     /** Schaltet den Bearbeiten-Modus (unterdrückt u. a. das Pulsieren). */
     setEditMode(active: boolean): void {
       this.isEditMode = active;
@@ -137,11 +142,7 @@ export const usePhotoStagingStore = defineStore('photoStaging', {
       const { patch, isPulsing } = selection.focusLink(this.$state, idSchueler, origin);
       this.$patch(patch);
       if (isPulsing) {
-        clearTimeout(pulseTimer);
-        pulseTimer = setTimeout(
-          () => this.$patch({ pulsePersonId: null, pulseOrigin: null }),
-          PULSE_DURATION_MS
-        );
+        pulseTimer.restart(() => this.$patch({ pulsePersonId: null, pulseOrigin: null }));
       }
     },
     /** Liefert die einem Schüler zugeordnete Kachel (oder `null`). */

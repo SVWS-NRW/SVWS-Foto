@@ -7,13 +7,13 @@ import PersonListPanel from '@/features/person-list/components/PersonListPanel.v
 import PhotoImportPanel from '@/features/photo-import/components/PhotoImportPanel.vue';
 import ConnectionSettingsDialog from '@/features/settings/components/ConnectionSettingsDialog.vue';
 import AboutDialog from '@/features/about/components/AboutDialog.vue';
-import { useAuth } from '@/features/auth/composables/useAuth';
+import { useWorkspaceLogout } from './composables/useWorkspaceLogout';
 import WorkspaceToolbar from './components/WorkspaceToolbar.vue';
 import WorkspaceStatusBar from './components/WorkspaceStatusBar.vue';
 import { useWorkspaceSettings } from './composables/useWorkspaceSettings';
 
 const router = useRouter();
-const { logout } = useAuth();
+const logout = useWorkspaceLogout();
 const { targetSize, onSaved: onSettingsSaved } = useWorkspaceSettings();
 
 const showSettings = ref(false);

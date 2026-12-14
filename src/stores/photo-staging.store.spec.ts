@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { setActivePinia, createPinia } from 'pinia';
 import { usePhotoStagingStore } from './photo-staging.store';
 import { useStudentListStore } from './student-list.store';
@@ -416,5 +416,27 @@ describe('usePhotoStagingStore — Liste aus den geladenen Fotos', () => {
 
     expect(store.candidateIds).toEqual([]);
     expect(store.isListFromPhotos).toBe(false);
+  });
+});
+
+describe('usePhotoStagingStore.reset', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia());
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('leert den Bestand und bricht den laufenden Puls ab', () => {
+    const store = usePhotoStagingStore();
+    store.setTiles([tile('a.jpg', 7)]);
+    store.focusLink(7, 'row');
+
+    store.reset();
+
+    expect(store.tiles).toEqual([]);
+    expect(store.pulsePersonId).toBeNull();
+    expect(vi.getTimerCount()).toBe(0);
   });
 });

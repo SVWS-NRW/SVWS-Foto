@@ -2,6 +2,10 @@ import { defineStore } from 'pinia';
 import type { LoginCredentials, SessionAuthenticator } from '@/shared/types/login.types';
 import type { AngemeldeterBenutzer, PersonModus } from '@/shared/types/domain.types';
 import { usePersonModeStore } from './person-mode.store';
+import { usePhotoStagingStore } from './photo-staging.store';
+import { useStudentListStore } from './student-list.store';
+import { useTeacherListStore } from './teacher-list.store';
+import { useSchoolYearStore } from './school-year.store';
 
 interface SessionState {
   benutzer: AngemeldeterBenutzer | null;
@@ -63,12 +67,21 @@ export const useSessionStore = defineStore('session', {
     },
 
     /**
-     * Meldet den Benutzer ab und leert den Sitzungszustand.
+     * Meldet den Benutzer ab und verwirft den **gesamten** Arbeitsstand:
+     * Kacheln mit Zuordnungen und Löschmarkierungen, Personenlisten, Schuljahr
+     * und Personenkreis. Bliebe davon etwas stehen, landete es nach der
+     * nächsten Anmeldung — womöglich an einer anderen Schule — bei den
+     * Personen mit denselben IDs.
      *
      * @param auth - verwirft die Verbindung (im Betrieb der `AuthService`)
      */
     logout(auth: SessionAuthenticator): void {
       auth.logout();
+      usePhotoStagingStore().reset();
+      useStudentListStore().$reset();
+      useTeacherListStore().$reset();
+      useSchoolYearStore().$reset();
+      usePersonModeStore().$reset();
       this.$reset();
     },
   },
