@@ -71,7 +71,7 @@ Administratoren haben das Recht immer.
 
 Unter dem Anmeldeformular stehen drei Links:
 
-- **Hilfe** öffnet dieses Handbuch im Browser (auf der Projektseite bei GitHub).
+- **Hilfe** öffnet dieses Handbuch im Browser (<https://svws-nrw.github.io/SVWS-Foto/>).
 - **Impressum** zeigt das Impressum Ihrer Schule (wie es hinterlegt wird, steht in
   [Kapitel 2](02-installation-start.md#impressum-hinterlegen)).
 - **Datenschutzhinweise** erklärt, welche Daten SVWS Foto verarbeitet.

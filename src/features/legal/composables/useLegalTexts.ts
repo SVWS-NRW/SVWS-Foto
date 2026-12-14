@@ -5,9 +5,12 @@ import { ImpressumLoaderService } from '../services/impressum-loader.service';
 import { MarkdownRendererService } from '../services/markdown-renderer.service';
 import { loadScript } from '../services/script-loader';
 
+/** Das Benutzerhandbuch, von GitHub Pages aus `docs/` des Branches `develop` erzeugt. */
+export const HANDBUCH_URL = 'https://svws-nrw.github.io/SVWS-Foto/';
+
 /** Rückgabe von {@link useLegalTexts}. */
 export interface LegalTexts {
-  /** Adresse der Hilfe im Repository. */
+  /** Adresse des Benutzerhandbuchs. */
   readonly helpUrl: string;
   /** Datenschutzhinweise als bereinigtes HTML. */
   readonly privacyHtml: string;
@@ -48,7 +51,7 @@ export function useLegalTexts(): LegalTexts {
   }
 
   return {
-    helpUrl: `${__APP_REPOSITORY__}/blob/main/docs/index.md`,
+    helpUrl: HANDBUCH_URL,
     // Den Titel zeigt die Kopfzeile des Dialogs; die Datei behält ihn für GitHub.
     privacyHtml: renderer.toSafeHtml(datenschutzMarkdown, { dropLeadingTitle: true }),
     impressumHtml,
