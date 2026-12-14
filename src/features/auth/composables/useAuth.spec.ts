@@ -186,7 +186,12 @@ describe('useAuth', () => {
 
       await useAuth(authService()).login(credentials);
 
-      expect(secrets.data.get('svws-foto.password')).toBe('geheim');
+      expect(JSON.parse(secrets.data.get('svws-foto.password') ?? '')).toEqual({
+        baseUrl: 'https://svws.test',
+        schema: 'gymabc',
+        username: 'lehrer',
+        password: 'geheim',
+      });
       expect(JSON.stringify([...(env.settings as { data: Map<string, unknown> }).data])).not.toContain(
         'geheim'
       );

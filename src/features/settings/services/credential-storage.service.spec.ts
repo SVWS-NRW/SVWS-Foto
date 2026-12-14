@@ -53,7 +53,7 @@ describe('CredentialStorageService.save', () => {
     const stored = settings.data.get('svws-foto.connection') as Record<string, unknown>;
     expect(stored).not.toHaveProperty('password');
     expect(JSON.stringify([...settings.data])).not.toContain('geheim');
-    expect(secrets.data.get('svws-foto.password')).toBe('geheim');
+    expect(secrets.data.get('svws-foto.password')).toContain('geheim');
   });
 
   it('speichert die Einstellungen unter den internen Feldnamen', async () => {
@@ -100,6 +100,30 @@ describe('CredentialStorageService.load', () => {
     await expect(setup(settings, secretStore(false)).service.load()).resolves.toMatchObject({
       password: null,
     });
+  });
+
+  it('liefert das Kennwort nicht, wenn die gespeicherte Verbindung verändert wurde', async () => {
+    // Die Einstellungen liegen unverschlüsselt; wer dort die Serveradresse
+    // umschreibt, darf das gemerkte Kennwort nicht an seinen Server bekommen.
+    const settings = settingsStore();
+    const secrets = secretStore();
+    await setup(settings, secrets).service.save(complete);
+    const stored = settings.data.get('svws-foto.connection') as Record<string, unknown>;
+    settings.data.set('svws-foto.connection', { ...stored, baseUrl: 'https://fremd.test' });
+
+    await expect(setup(settings, secrets).service.load()).resolves.toMatchObject({
+      baseUrl: 'https://fremd.test',
+      password: null,
+    });
+  });
+
+  it('verwirft ein Kennwort ohne Bindung an eine Verbindung (frühere Ablage)', async () => {
+    const settings = settingsStore();
+    const secrets = secretStore();
+    await setup(settings, secrets).service.save(complete);
+    secrets.data.set('svws-foto.password', 'geheim');
+
+    await expect(setup(settings, secrets).service.load()).resolves.toMatchObject({ password: null });
   });
 
   it('liefert Standardwerte, wenn nichts gespeichert ist', async () => {

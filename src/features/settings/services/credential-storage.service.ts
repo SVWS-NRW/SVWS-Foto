@@ -39,7 +39,7 @@ export class CredentialStorageService {
     if (parsed === null) {
       return defaultConnection();
     }
-    return { ...parsed, password: await this.loadPassword() };
+    return { ...parsed, password: await this.loadPassword(parsed) };
   }
 
   /**
@@ -51,7 +51,7 @@ export class CredentialStorageService {
     const { password, ...rest } = connection;
     this.settings.save(SETTINGS_KEY, rest);
     if (password !== null && (await this.secrets.isAvailable())) {
-      await this.secrets.set(PASSWORD_KEY, password);
+      await this.secrets.set(PASSWORD_KEY, JSON.stringify({ ...bindingOf(connection), password }));
     } else {
       await this.secrets.remove(PASSWORD_KEY);
     }
@@ -63,8 +63,17 @@ export class CredentialStorageService {
     await this.secrets.remove(PASSWORD_KEY);
   }
 
-  private async loadPassword(): Promise<string | null> {
-    return (await this.secrets.isAvailable()) ? this.secrets.get(PASSWORD_KEY) : null;
+  /**
+   * Das gemerkte Kennwort — nur, wenn es zu **dieser** Verbindung gehört. Die
+   * Einstellungen liegen unverschlüsselt; die Bindung steckt deshalb mit im
+   * Tresor, damit eine umgeschriebene Serveradresse das Kennwort nicht erhält.
+   */
+  private async loadPassword(connection: PasswordBinding): Promise<string | null> {
+    if (!(await this.secrets.isAvailable())) {
+      return null;
+    }
+    const stored = parseBoundPassword(await this.secrets.get(PASSWORD_KEY));
+    return stored !== null && sameBinding(stored, connection) ? stored.password : null;
   }
 
   /** Validiert unbekannte Daten aus dem Speicher, statt ihnen zu vertrauen. */
@@ -95,5 +104,33 @@ export class CredentialStorageService {
       return raw;
     }
     return raw === 'none' ? 'none' : 'auto';
+  }
+}
+
+/** Die Verbindung, an die ein gemerktes Kennwort gebunden ist. */
+type PasswordBinding = Pick<StoredConnection, 'baseUrl' | 'schema' | 'username'>;
+
+function bindingOf({ baseUrl, schema, username }: PasswordBinding): PasswordBinding {
+  return { baseUrl, schema, username };
+}
+
+function sameBinding(a: PasswordBinding, b: PasswordBinding): boolean {
+  return a.baseUrl === b.baseUrl && a.schema === b.schema && a.username === b.username;
+}
+
+/** Liest den Tresoreintrag; ein Kennwort ohne Bindung (frühere Ablage) zählt als keins. */
+function parseBoundPassword(raw: string | null): (PasswordBinding & { password: string }) | null {
+  try {
+    const value: unknown = JSON.parse(raw ?? '');
+    if (typeof value !== 'object' || value === null) {
+      return null;
+    }
+    const { baseUrl, schema, username, password } = value as Record<string, unknown>;
+    if ([baseUrl, schema, username, password].some((part) => typeof part !== 'string')) {
+      return null;
+    }
+    return { baseUrl, schema, username, password } as PasswordBinding & { password: string };
+  } catch {
+    return null;
   }
 }

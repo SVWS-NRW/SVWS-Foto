@@ -9,18 +9,22 @@ SVWS-Client** an.
 
 ## Eingabefelder
 
-| Feld | Beschreibung | Beispiel |
-|---|---|---|
-| **Serveradresse** | Adresse des SVWS-Servers. `https://` ist bereits vorgegeben; als Teil der SVWS-Tools ist die Adresse ggf. schon eingetragen ([Kapitel 2](02-installation-start.md#als-teil-der-svws-tools)). | `https://svws.beispielschule.example` |
-| **Datenbankschema** | Das Schema (Mandant) Ihrer Schule. | `gymabc` |
-| **Benutzername** | Ihr SVWS-Benutzername. | |
-| **Kennwort** | Ihr SVWS-Kennwort. | |
-| **Zertifikat vertrauen (selbstsigniert)** | Nur in der Desktop-App. Nur ankreuzen, wenn der Server ein selbstsigniertes bzw. nicht öffentlich vertrautes Zertifikat verwendet (z. B. ein Schulserver im eigenen Netz). | |
+| Feld                                      | Beschreibung                                                                                                                                                                                 | Beispiel                              |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| **Serveradresse**                         | Adresse des SVWS-Servers. `https://` ist bereits vorgegeben; als Teil der SVWS-Tools ist die Adresse ggf. schon eingetragen ([Kapitel 2](02-installation-start.md#als-teil-der-svws-tools)). | `https://svws.beispielschule.example` |
+| **Datenbankschema**                       | Das Schema (Mandant) Ihrer Schule.                                                                                                                                                           | `gymabc`                              |
+| **Benutzername**                          | Ihr SVWS-Benutzername.                                                                                                                                                                       |                                       |
+| **Kennwort**                              | Ihr SVWS-Kennwort.                                                                                                                                                                           |                                       |
+| **Zertifikat vertrauen (selbstsigniert)** | Nur in der Desktop-App. Nur ankreuzen, wenn der Server ein selbstsigniertes bzw. nicht öffentlich vertrautes Zertifikat verwendet (z. B. ein Schulserver im eigenen Netz).                   |                                       |
 
 Zum Anmelden auf **„Anmelden“** klicken.
 
 In der **Web-App** fehlt das Häkchen „Zertifikat vertrauen“: Dort entscheidet der Browser über das
 Zertifikat (siehe [Fehlerbehebung](14-fehlerbehebung.md#zertifikat-im-browser-akzeptieren)).
+
+Beginnt die Serveradresse mit `http://`, erscheint unter dem Feld der Hinweis **„Unverschlüsselte
+Verbindung“**. Das Kennwort wird dann bei jeder Anfrage lesbar übertragen. Verwenden Sie wenn
+möglich `https://`.
 
 ## Was beim Anmelden passiert
 
@@ -40,14 +44,18 @@ Serveradresse, Datenbankschema und Benutzername werden nach erfolgreicher Anmeld
 und beim nächsten Start wieder vorausgefüllt. Das **Kennwort** kann nur die Desktop-App speichern,
 und nur, wenn Sie das in den [Einstellungen](12-einstellungen.md#kennwort-merken) einschalten.
 
+Ein gemerktes Kennwort gehört zu genau dieser Verbindung. Ändern Sie Serveradresse,
+Datenbankschema oder Benutzernamen, wird es aus dem Feld genommen, und Sie geben das Kennwort neu
+ein.
+
 ## Benötigte Berechtigung
 
 Zum Anmelden brauchen Sie **mindestens eines** dieser beiden SVWS-Rechte:
 
-| Personenkreis | SVWS-Kompetenz |
-|---|---|
-| Schüler | **„Schüler Individualdaten / Ändern“** (`SCHUELER_INDIVIDUALDATEN_AENDERN`) |
-| Lehrkräfte | **„Lehrerdaten / Ändern“** (`LEHRERDATEN_AENDERN`) |
+| Personenkreis | SVWS-Kompetenz                                                              |
+| ------------- | --------------------------------------------------------------------------- |
+| Schüler       | **„Schüler Individualdaten / Ändern“** (`SCHUELER_INDIVIDUALDATEN_AENDERN`) |
+| Lehrkräfte    | **„Lehrerdaten / Ändern“** (`LEHRERDATEN_AENDERN`)                          |
 
 Ohne diese Rechte lässt der Server kein Foto schreiben; die Anmeldung wird deshalb mit einem
 entsprechenden Hinweis abgelehnt, statt Sie in ein Programm zu lassen, in dem nichts gespeichert

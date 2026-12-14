@@ -25,11 +25,11 @@ Die **Einwilligungsarten** legt Ihre Schule im SVWS-Server selbst fest — an de
 die passende Art „Verwendung Foto“, an der nächsten „Recht am Bild“. Deshalb wählen Sie hier aus,
 welche Art die Spalte **„Einw.“** der Liste auswerten soll:
 
-| Auswahl | Wirkung |
-|---|---|
-| **Automatisch erkennen** | Das Programm sucht im Katalog nach einer Art mit „Foto“, „Bild“, „Porträt“ o. ä. In Klammern steht, was es gefunden hat. Vorgabe. |
-| **Keine — Spalte ausblenden** | Es wird kein Einwilligungsstatus ausgewertet. |
-| *(eine der Einwilligungsarten)* | Genau diese Art wird ausgewertet. |
+| Auswahl                         | Wirkung                                                                                                                           |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| **Automatisch erkennen**        | Das Programm sucht im Katalog nach einer Art mit „Foto“, „Bild“, „Porträt“ o. ä. In Klammern steht, was es gefunden hat. Vorgabe. |
+| **Keine — Spalte ausblenden**   | Es wird kein Einwilligungsstatus ausgewertet.                                                                                     |
+| _(eine der Einwilligungsarten)_ | Genau diese Art wird ausgewertet.                                                                                                 |
 
 Die Auswahlliste zeigt die Arten Ihrer Schule und ist nur nach erfolgter Anmeldung gefüllt. Die
 Einstellung wird dauerhaft gespeichert.
@@ -48,7 +48,8 @@ Speicher dieses Computers merken“**.
   Sie bei jeder Anmeldung neu ein.
 - **ein**: Das Kennwort wird im **geschützten Speicher des Betriebssystems** abgelegt (unter
   Windows verschlüsselt für Ihr Benutzerkonto, unter Linux im Schlüsselbund) und bei der nächsten
-  Anmeldung vorausgefüllt.
+  Anmeldung vorausgefüllt, aber nur für dieselbe Serveradresse, dasselbe Schema und denselben
+  Benutzer.
 
 Je nach Umgebung sieht die Option unterschiedlich aus:
 

@@ -30,10 +30,24 @@ Gleichzeitig ist es bequem, das Kennwort nicht bei jedem Start neu einzugeben. E
     `basic_text` zurück), erscheint die Option ausgegraut und nicht gesetzt, mit dem Hinweis
     „Auf diesem Computer ist kein sicherer Schlüsselspeicher verfügbar.“
   - In der Web-App wird das Kennwort **nie** gespeichert; die Option erscheint dort nicht.
+  - Das Kennwort ist an **Serveradresse, Schema und Benutzername** gebunden. Die Bindung liegt
+    mit im Tresor, nicht nur in den unverschlüsselten Einstellungen: Wer dort die Serveradresse
+    umschreibt, bekommt das Kennwort nicht vorausgefüllt. Ein Kennwort aus der früheren Ablage
+    ohne Bindung wird nicht mehr verwendet; es muss einmal neu eingegeben werden.
+  - Ändert der Anwender in der Anmeldemaske Server, Schema oder Benutzer, wird ein vorausgefülltes
+    Kennwort aus dem Feld genommen. Sonst ginge es per Basic Auth an den neuen Server.
+- **Unverschlüsselte Verbindung:** `http://` bleibt zulässig, wie in den übrigen SVWS-Tools.
+  Die Anmeldemaske warnt aber sichtbar, dass das Kennwort lesbar übertragen wird. Ausgenommen
+  ist der eigene Rechner (`localhost`, `127.0.0.1`, `[::1]`), etwa für den Mock-Server.
 - **Selbstsignierte Zertifikate** akzeptiert nur die Desktop-App, nur für die Origin des
   eingegebenen Servers und nur, wenn der Anwender „Zertifikat vertrauen“ ankreuzt. Die Freigabe
   gilt bis zum Programmende. Im Browser entscheidet der Browser selbst; dort wird das Zertifikat
   einmal beim Aufruf der Serveradresse akzeptiert.
+  - Die übrigen SVWS-Electron-Apps nehmen **jedes** Zertifikat ohne Rückfrage an
+    (SVWS-Tools ADR 002). SVWS Foto bleibt bei der Freigabe je Server. Einen gemerkten
+    Fingerabdruck gibt es bewusst nicht: In den Schulen laufen die Server mit selbstsignierten
+    Zertifikaten im Intranet, und jede Zertifikatserneuerung führte zu einer Rückfrage. Wenn so
+    eine Prüfung kommt, dann einheitlich für alle SVWS-Tools.
 
 ## Konsequenzen
 

@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { reactive, watch } from 'vue';
 import InputText from 'primevue/inputtext';
 import Password from 'primevue/password';
 import Checkbox from 'primevue/checkbox';
 import Button from 'primevue/button';
+import Message from 'primevue/message';
 import AppLogo from '@/shared/components/AppLogo.vue';
 import LoginErrorMessage from './LoginErrorMessage.vue';
+import { useLoginForm } from '../composables/useLoginForm';
 import type { ErrorPresentation } from '@/shared/services/error-presentation.service';
 import type { LoginCredentials } from '@/shared/types/login.types';
 import type { CredentialValidationError } from '../services/auth.service';
@@ -20,27 +21,12 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ submit: [credentials: LoginCredentials] }>();
 
-/** Bearbeitbare (nicht readonly) Sicht auf die Zugangsdaten für `v-model`. */
-type EditableCredentials = { -readonly [K in keyof LoginCredentials]: LoginCredentials[K] };
-const form = reactive<EditableCredentials>({ ...props.initial });
-
 // Vorbelegung greift erst, wenn die gespeicherten Daten (asynchron) geladen sind.
-watch(
-  () => props.initial,
-  (next) => Object.assign(form, next),
-  { deep: true }
-);
+const { fields: form, isUnencrypted, ensureScheme } = useLoginForm(() => props.initial);
 
 /** Prüft, ob ein Feld vom Composable als fehlerhaft markiert wurde. */
 function isInvalid(feld: CredentialValidationError): boolean {
   return props.invalidFields.includes(feld);
-}
-
-/** Hält das `https://` vorgegeben: leert der Anwender das Schema, wird es ergänzt. */
-function ensureScheme(): void {
-  if (!/^https?:\/\//i.test(form.baseUrl)) {
-    form.baseUrl = `https://${form.baseUrl.replace(/^\/+/, '')}`;
-  }
 }
 </script>
 
@@ -64,6 +50,9 @@ function ensureScheme(): void {
           @blur="ensureScheme"
         />
       </label>
+      <Message v-if="isUnencrypted" severity="warn" size="small" icon="pi pi-exclamation-triangle">
+        Unverschlüsselte Verbindung: Das Kennwort wird lesbar übertragen. Wenn möglich https:// verwenden.
+      </Message>
       <label>Datenbankschema<InputText v-model="form.schema" :invalid="isInvalid('schema')" /></label>
       <label>Benutzername<InputText v-model="form.username" :invalid="isInvalid('username')" /></label>
       <label>Kennwort<Password v-model="form.password" :feedback="false" toggle-mask fluid /></label>
