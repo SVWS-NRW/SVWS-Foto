@@ -384,5 +384,5 @@ Anmeldebildschirm erreichbar.
 
 ## Lizenz
 
-BSD-3-Clause, Copyright (c) 2026, Thomas Hann — siehe [`LICENSE`](LICENSE). Hinweise zu
+BSD-3-Clause, Copyright (c) 2026, Thomas Hann (Schulverwaltung NRW) — siehe [`LICENSE`](LICENSE). Hinweise zu
 Drittkomponenten: [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).

@@ -3,7 +3,7 @@ name: CI
 # Qualitäts-Gates: Format, Lint, Abhängigkeitsgraph, Typprüfung, Tests mit Coverage, Build.
 on:
   push:
-    branches: [main]
+    branches: [master, develop]
   pull_request:
 
 # Die Prüfungen lesen nur; das Token braucht keine Schreibrechte.

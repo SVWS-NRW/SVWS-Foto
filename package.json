@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "description": "Foto-/Ausweismodul für den SVWS-Server",
   "license": "BSD-3-Clause",
-  "author": "Thomas Hann",
+  "author": "Thomas Hann (Schulverwaltung NRW)",
   "repository": {
     "type": "git",
     "url": "https://github.com/SVWS-NRW/SVWS-Foto.git"
