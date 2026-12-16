@@ -12,7 +12,7 @@ Personen zu und speichert sie über die Schnittstelle des **SVWS-Servers** in de
 
 ## Was kann das Programm?
 
-- **Fotos importieren** aus einem Ordner (JPG/JPEG) oder per **Webcam**.
+- **Fotos importieren** aus einem Ordner (JPG/JPEG, PNG) oder per **Webcam**.
 - **Automatisch zuordnen** über den Dateinamen (= interne Schüler-ID), eine `Bildimport.txt` oder
   eine `meta.xml` (von Fotografen-CDs).
 - **Manuell zuordnen** per Doppelklick, Rechtsklick-Menü oder Ziehen und Ablegen.

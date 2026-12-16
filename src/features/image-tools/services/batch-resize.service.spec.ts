@@ -54,6 +54,20 @@ describe('BatchResizeService.plan', () => {
   });
 });
 
+describe('BatchResizeService.targetNames', () => {
+  const service = new BatchResizeService(scaling(), reader());
+
+  it('schreibt PNG-Quellen unter der Endung .jpg, ohne eine andere Datei zu treffen', () => {
+    const ziele = service.targetNames(['a.jpg', 'a.png', 'b.PNG']);
+
+    expect([...ziele.values()]).toEqual(['a.jpg', 'a_png.jpg', 'b.jpg']);
+  });
+
+  it('meldet den Konflikt am Zielnamen', () => {
+    expect(service.plan(['b.png'], ['B.jpg']).konflikte).toEqual(['b.jpg']);
+  });
+});
+
 describe('BatchResizeService.toBytes', () => {
   it('dekodiert Base64 in Bytes', () => {
     const service = new BatchResizeService(scaling(), reader());

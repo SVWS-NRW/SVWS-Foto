@@ -39,10 +39,37 @@ export class BatchResizeService {
   plan(sourceFiles: readonly string[], targetFiles: readonly string[]): BatchResizePlan {
     const fotos = sourceFiles.filter((name) => this.reader.isSupportedImage(name));
     const vorhanden = new Set(targetFiles.map((name) => name.toLowerCase()));
+    const sortiert = this.reader.sortByFileName(fotos);
+    const ziele = this.targetNames(sortiert);
     return {
-      sourceFiles: this.reader.sortByFileName(fotos),
-      konflikte: fotos.filter((name) => vorhanden.has(name.toLowerCase())),
+      sourceFiles: sortiert,
+      konflikte: [...ziele.values()].filter((name) => vorhanden.has(name.toLowerCase())),
     };
+  }
+
+  /**
+   * Zielname je Quelldatei. Geschrieben wird immer JPEG, eine PNG-Datei bekommt
+   * deshalb die Endung `.jpg`. Ist der Name schon vergeben (`a.jpg` neben
+   * `a.png`), wird `a_png.jpg` daraus.
+   */
+  targetNames(sourceFiles: readonly string[]): Map<string, string> {
+    const isPng = (name: string): boolean => name.toLowerCase().endsWith('.png');
+    const vergeben = new Set(sourceFiles.filter((name) => !isPng(name)).map((name) => name.toLowerCase()));
+    const ziele = new Map<string, string>();
+    for (const name of sourceFiles) {
+      if (!isPng(name)) {
+        ziele.set(name, name);
+        continue;
+      }
+      const stamm = name.slice(0, -'.png'.length);
+      let ziel = `${stamm}.jpg`;
+      for (let nummer = 1; vergeben.has(ziel.toLowerCase()); nummer += 1) {
+        ziel = `${stamm}_png${nummer === 1 ? '' : nummer}.jpg`;
+      }
+      vergeben.add(ziel.toLowerCase());
+      ziele.set(name, ziel);
+    }
+    return ziele;
   }
 
   /**
@@ -64,13 +91,14 @@ export class BatchResizeService {
 
     const errors = new Map<string, string>();
     let resized = 0;
+    const ziele = this.targetNames(contents.fotos.map((foto) => foto.fileName));
 
     try {
       for (const [index, foto] of contents.fotos.entries()) {
         try {
           const base64 = await this.scaling.scaleToBase64(foto.blob, targetSize);
           const data = new Blob([this.toBytes(base64)], { type: 'image/jpeg' });
-          await writer.writeFile(foto.fileName, data);
+          await writer.writeFile(ziele.get(foto.fileName) ?? foto.fileName, data);
           resized += 1;
         } catch {
           errors.set(foto.fileName, 'Die Datei konnte nicht verkleinert oder geschrieben werden.');

@@ -31,7 +31,11 @@ const staging = usePhotoStagingStore();
   <Message v-else-if="isEdit" severity="secondary" :closable="false">
     {{ staging.tiles.length }} Fotos geladen · {{ editedCount }} bearbeitet · {{ decoupledCount }} entkoppelt
   </Message>
-  <Message v-if="folderCount !== null && !isWebcam && !isEdit" severity="secondary" :closable="false">
+  <Message v-if="folderCount === 0 && !isWebcam && !isEdit" severity="warn" :closable="false">
+    Im gewählten Ordner liegen keine Fotos. Eingelesen werden JPG-, JPEG- und PNG-Dateien, die direkt im
+    Ordner liegen (ohne Unterordner).
+  </Message>
+  <Message v-else-if="folderCount !== null && !isWebcam && !isEdit" severity="secondary" :closable="false">
     {{ folderCount }} Fotos · {{ staging.assignedCount }} zugeordnet · {{ staging.unassignedCount }} offen
   </Message>
   <Message v-if="hint" severity="warn" :closable="false">

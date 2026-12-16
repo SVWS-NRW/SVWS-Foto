@@ -198,6 +198,8 @@ describe('BrowserFilesService', () => {
         inFolder('tief.jpg', 'fotos/unter/tief.jpg'),
       ];
       vi.spyOn(HTMLInputElement.prototype, 'click').mockImplementation(function (this: HTMLInputElement) {
+        // Firefox verliert das Ergebnis eines losgelösten Eingabefelds.
+        expect(this.isConnected).toBe(true);
         Object.defineProperty(this, 'files', { value: files });
         this.dispatchEvent(new Event('change'));
       });

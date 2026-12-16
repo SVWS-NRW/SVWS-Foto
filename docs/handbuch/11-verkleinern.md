@@ -48,6 +48,9 @@ Im ZIP-Fall entpacken Sie die Datei anschließend in einen Ordner Ihrer Wahl. Ei
 > **Überschreiben:** Die Verkleinerung löscht **nichts**. Gleichnamige Dateien im Zielordner werden
 > aber **überschrieben** — der Dialog weist vorher darauf hin.
 
-- Verarbeitet werden nur **JPG/JPEG**-Dateien des Quellordners (ohne Unterordner).
+- Verarbeitet werden nur **JPG/JPEG**- und **PNG**-Dateien des Quellordners (ohne Unterordner).
+- Die Ergebnisse sind immer JPEG: Aus `foto.png` wird `foto.jpg`. Gibt es daneben schon eine
+  `foto.jpg` im Quellordner, heißt die Kopie `foto_png.jpg`. Eine `Bildimport.txt`, die die
+  PNG-Namen nennt, passt dann nicht mehr zu den Kopien.
 - Die Originale im **Quellordner** bleiben unverändert.
 - Anschließend können Sie den **Zielordner** wie gewohnt über **„Ordner…“** einlesen.

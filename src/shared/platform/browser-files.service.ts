@@ -91,12 +91,22 @@ export class BrowserFilesService implements PlatformFiles {
       input.type = 'file';
       input.multiple = true;
       input.setAttribute('webkitdirectory', '');
+      input.hidden = true;
+      // Eingehängt lassen, bis der Dialog fertig ist: Firefox verliert bei einem losgelösten
+      // Eingabefeld sonst gelegentlich das Ergebnis (weder „change“ noch „cancel“ kommt an).
+      document.body.appendChild(input);
+      const finish = (folder: RawFolder | null): void => {
+        input.remove();
+        resolve(folder);
+      };
       input.addEventListener('change', () => {
-        const files = (input.files ? Array.from(input.files) : []).filter(isTopLevel);
-        const first = files[0]?.webkitRelativePath?.split('/')[0] ?? '';
-        resolve(files.length > 0 ? { name: first, files } : null);
+        const chosen = input.files ? Array.from(input.files) : [];
+        const first = chosen[0]?.webkitRelativePath?.split('/')[0] ?? '';
+        // Auch ein Ordner, der nur Unterordner enthält, ist eine Auswahl: Die App meldet dann,
+        // dass keine passenden Bilder darin liegen, statt stillschweigend nichts zu tun.
+        finish(chosen.length > 0 ? { name: first, files: chosen.filter(isTopLevel) } : null);
       });
-      input.addEventListener('cancel', () => resolve(null));
+      input.addEventListener('cancel', () => finish(null));
       input.click();
     });
   }

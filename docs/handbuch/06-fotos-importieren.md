@@ -37,14 +37,15 @@ Die automatischen Verfahren sind in
 2. Auf **„Ordner…“** klicken.
 3. Im Dialog den Ordner mit den Bilddateien auswählen.
 
-Das Programm liest alle **JPG/JPEG**-Dateien des Ordners ein (ohne Unterordner) und zeigt sie als
+Das Programm liest alle **JPG/JPEG**- und **PNG**-Dateien des Ordners ein (ohne Unterordner) und zeigt sie als
 **Kacheln**, nach Dateiname sortiert. Eine kurze Anzeige **„Vorschauen werden erzeugt…“**
 informiert über den Fortschritt — dabei werden verkleinerte Vorschauen berechnet, damit das
 Scrollen flüssig bleibt.
 
 > [!NOTE]
-> **Unterstützte Dateien:** Eingelesen werden **`.jpg`** und **`.jpeg`**. Andere Formate werden
-> übersprungen. Die Begleitdateien `Bildimport.txt` und `meta.xml` im selben Ordner werden für die
+> **Unterstützte Dateien:** Eingelesen werden **`.jpg`**, **`.jpeg`** und **`.png`**. Andere Formate werden
+> übersprungen; findet sich kein passendes Bild, erscheint ein Hinweis. Gespeichert wird immer als JPEG,
+> durchsichtige Flächen werden dabei weiß. Die Begleitdateien `Bildimport.txt` und `meta.xml` im selben Ordner werden für die
 > automatische Zuordnung mitgelesen.
 
 ## Die Kachelansicht

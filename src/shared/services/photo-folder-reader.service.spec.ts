@@ -18,11 +18,14 @@ describe('PhotoFolderReaderService', () => {
   const service = new PhotoFolderReaderService(platformWith(null));
 
   describe('isSupportedImage', () => {
-    it.each([['foto.jpg'], ['FOTO.JPG'], ['foto.jpeg'], ['a.b.jpg']])('erkennt %s als Bild', (name) => {
-      expect(service.isSupportedImage(name)).toBe(true);
-    });
+    it.each([['foto.jpg'], ['FOTO.JPG'], ['foto.jpeg'], ['a.b.jpg'], ['foto.png'], ['FOTO.PNG']])(
+      'erkennt %s als Bild',
+      (name) => {
+        expect(service.isSupportedImage(name)).toBe(true);
+      }
+    );
 
-    it.each([['meta.xml'], ['Bildimport.txt'], ['foto.png'], ['jpg'], ['foto.jpg.bak']])(
+    it.each([['meta.xml'], ['Bildimport.txt'], ['foto.heic'], ['jpg'], ['foto.jpg.bak']])(
       'erkennt %s nicht als Bild',
       (name) => {
         expect(service.isSupportedImage(name)).toBe(false);

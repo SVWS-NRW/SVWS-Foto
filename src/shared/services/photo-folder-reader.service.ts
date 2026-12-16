@@ -2,8 +2,8 @@ import { getPlatformFiles } from '@/shared/platform/platform';
 import type { PlatformFiles } from '@/shared/platform/platform.types';
 import type { PhotoFile } from '@/shared/types/photo-file.types';
 
-/** Unterstützte Bildendungen: JPG/JPEG. */
-const IMAGE_EXTENSIONS = ['.jpg', '.jpeg'] as const;
+/** Unterstützte Bildendungen: JPG/JPEG und PNG. */
+const IMAGE_EXTENSIONS = ['.jpg', '.jpeg', '.png'] as const;
 
 /** Der Inhalt eines eingelesenen Fotoverzeichnisses. */
 export interface FolderContents {

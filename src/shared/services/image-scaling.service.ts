@@ -104,6 +104,9 @@ export class ImageScalingService {
       if (context === null) {
         throw new ImageError('canvas');
       }
+      // Weißer Grund: JPEG kennt keine Transparenz, PNG-Flächen würden sonst schwarz.
+      context.fillStyle = '#ffffff';
+      context.fillRect(0, 0, size.width, size.height);
       context.imageSmoothingEnabled = true;
       context.imageSmoothingQuality = 'high';
       context.drawImage(bitmap, 0, 0, size.width, size.height);
