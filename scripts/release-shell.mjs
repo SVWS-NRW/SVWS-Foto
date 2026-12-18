@@ -8,8 +8,9 @@ export class ReleaseError extends Error {}
 
 /** Echte Shell: `run` zeigt die Ausgabe an, `output` liefert sie zurück. Beide werfen bei Fehlern. */
 export const realShell = {
-  run(cmd) {
-    execSync(cmd, { stdio: 'inherit' });
+  /** `env` ergänzt die Umgebung nur für diesen Befehl (z. B. die PIN beim Signieren). */
+  run(cmd, { env } = {}) {
+    execSync(cmd, { stdio: 'inherit', env: env ? { ...process.env, ...env } : process.env });
   },
   output(cmd) {
     return execSync(cmd, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();

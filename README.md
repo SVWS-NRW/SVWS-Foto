@@ -140,6 +140,7 @@ Voraussetzungen:
 - [GitHub CLI](https://cli.github.com/) angemeldet (`gh auth status`)
 - **unter Linux:** `wine` für den Windows-Installer
 - **unter Windows:** WSL mit einer Linux-Distribution für das AppImage (siehe unten)
+- **zum Signieren (optional, nur Linux):** SafeNet-USB-Token eingesteckt und `winsign` (svws-sign-linux) verfügbar
 
 Ablauf:
 
@@ -148,6 +149,7 @@ npm run release          # patch
 npm run release minor
 npm run release major
 npm run release -- --dry-run   # zeigt nur die Schritte
+npm run release -- --no-sign   # Windows-Installer nicht signieren
 ```
 
 [`scripts/release.mjs`](scripts/release.mjs) führt nacheinander aus:
@@ -155,8 +157,18 @@ npm run release -- --dry-run   # zeigt nur die Schritte
 1. Voraussetzungen prüfen — bricht ab, bevor etwas verändert wird
 2. `npm version <stufe>` — Commit und Tag `v<version>`
 3. `npm run release:build` — alle drei Dateien nach `release/`
-4. `git push --follow-tags`
-5. `npm run release:github` — Release-Entwurf mit den drei Dateien
+4. Windows-Installer signieren (nur mit Token, siehe unten)
+5. `git push --follow-tags`
+6. `npm run release:github` — Release-Entwurf mit den drei Dateien
+
+**Signierung:** Ist der Token eingesteckt und `winsign` vorhanden, fragt das Skript vor dem
+Versionssprung einmal die PIN ab (verdeckt, oder aus `TOKEN_PIN`) und signiert
+`SVWS-Foto-Setup-<version>.exe` nach dem Build. Die PIN geht nur über die Umgebung an `winsign`
+und wird nicht gespeichert; es gibt keinen zweiten Versuch, damit eine falsche PIN den Token nicht
+sperrt. Schlägt die Signierung fehl, wird die Versionserhöhung wie beim Build zurückgenommen.
+Ohne Token oder `winsign` erscheint eine Warnung, und der Installer bleibt unsigniert. Anpassbar
+über `SIGN_CMD` und `SAFENET_MODULE` (Standard `/usr/lib/libeToken.so`). Das AppImage und das
+Web-App-ZIP werden nicht signiert.
 
 Danach auf GitHub unter **Releases** den Entwurf öffnen, Release-Notes ergänzen und
 veröffentlichen.
