@@ -2,7 +2,7 @@
   "name": "svws-foto",
   "productName": "SVWS Foto",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Foto-/Ausweismodul für den SVWS-Server",
   "license": "BSD-3-Clause",
   "author": "Thomas Hann (Schulverwaltung NRW)",
