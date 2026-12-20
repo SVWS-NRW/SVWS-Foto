@@ -1,4 +1,5 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
+import { flushPromises } from '@vue/test-utils';
 import { mount } from '@vue/test-utils';
 import PrimeVue from 'primevue/config';
 import LoginForm from './LoginForm.vue';
@@ -39,5 +40,45 @@ describe('LoginForm', () => {
     const wrapper = mountForm({ error: { headline: 'Anmeldung fehlgeschlagen.', details: null } });
 
     expect(wrapper.text()).toContain('Anmeldung fehlgeschlagen.');
+  });
+
+  describe('Schemaauswahl', () => {
+    afterEach(() => {
+      vi.useRealTimers();
+      vi.unstubAllGlobals();
+    });
+
+    async function mountWithList(names: unknown, schema: string) {
+      vi.useFakeTimers();
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async () => ({ ok: true, json: async () => names }) as Response)
+      );
+      const wrapper = mountForm({ initial: { ...initial, schema } });
+      await vi.advanceTimersByTimeAsync(700);
+      await flushPromises();
+      return wrapper;
+    }
+
+    it('zeigt ohne Liste nur das Textfeld', async () => {
+      const wrapper = await mountWithList([], 'gymabc');
+
+      expect(wrapper.find('select').exists()).toBe(false);
+      expect(wrapper.findAll('input[type="text"]')).toHaveLength(3);
+    });
+
+    it('zeigt bei vorhandener Liste ein Select mit vorgewähltem Schema und ohne Textfeld', async () => {
+      const wrapper = await mountWithList([{ name: 'gymabc' }, { name: 'real' }], 'gymabc');
+
+      expect((wrapper.get('select').element as HTMLSelectElement).value).toBe('gymabc');
+      expect(wrapper.findAll('input[type="text"]')).toHaveLength(2);
+    });
+
+    it('wählt „Andere …“ vor, wenn das Schema nicht in der Liste steht', async () => {
+      const wrapper = await mountWithList([{ name: 'real' }], 'gymabc');
+
+      expect((wrapper.get('select').element as HTMLSelectElement).value).toBe('__manual__');
+      expect(wrapper.findAll('input[type="text"]')).toHaveLength(3);
+    });
   });
 });

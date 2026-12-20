@@ -62,8 +62,9 @@ Beim ersten Start ist die Adresse, unter der Sie die Web-App aufgerufen haben (`
 Kommt SVWS Foto mit den SVWS-Tools auf den SVWS-Server oder auf einen Arbeitsplatz, liegt es dort
 im Ordner `foto/` und läuft unter `…/app/foto/`. Hat die IT die Serveradresse und ein
 Standard-Schema für die SVWS-Tools hinterlegt (Datei `start/svws-tools-config.js`), übernimmt
-SVWS Foto beides als Vorbelegung der Anmeldung. Eigene, schon gespeicherte Angaben haben Vorrang;
-Benutzername und Kennwort werden nie vorbelegt.
+SVWS Foto beides für die Anmeldung. Diese Vorgabe gilt **vor** schon gespeicherten Angaben von
+Serveradresse und Schema; ein gemerktes Kennwort gehört zur gespeicherten Adresse und wird dann
+nicht übernommen. Benutzername und Kennwort werden nie vorbelegt.
 
 ## Impressum hinterlegen
 

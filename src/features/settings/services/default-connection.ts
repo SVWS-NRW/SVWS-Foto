@@ -5,7 +5,7 @@ import { readSvwsToolsConfig } from './svws-tools-config';
  * Standardwerte, solange nichts gespeichert wurde.
  *
  * Gibt die Vorbelegung der SVWS-Tools (`svws-tools-config.js`) Serveradresse oder
- * Schema vor, gelten diese. Sonst ist die Serveradresse mit der Herkunft der
+ * Schema vor, gelten diese (auch vor gespeicherten Werten, siehe `CredentialStorageService`). Sonst ist die Serveradresse mit der Herkunft der
  * Web-App vorbelegt, wenn diese per `http:` oder `https:` ausgeliefert wird: Der
  * Browser erlaubt ohnehin nur den Server derselben Herkunft, und dort liegt die
  * Web-App meist. Unter `file:` (Desktop-App) gibt es keine brauchbare Herkunft;

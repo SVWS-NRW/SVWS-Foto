@@ -12,7 +12,7 @@ SVWS-Client** an.
 | Feld                                      | Beschreibung                                                                                                                                                                                 | Beispiel                              |
 | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
 | **Serveradresse**                         | Adresse des SVWS-Servers. `https://` ist bereits vorgegeben; als Teil der SVWS-Tools ist die Adresse ggf. schon eingetragen ([Kapitel 2](02-installation-start.md#als-teil-der-svws-tools)). | `https://svws.beispielschule.example` |
-| **Datenbankschema**                       | Das Schema (Mandant) Ihrer Schule.                                                                                                                                                           | `gymabc`                              |
+| **Datenbankschema**                       | Das Schema (Mandant) Ihrer Schule. Meist aus einer Liste wählbar, siehe [unten](#datenbankschema-wählen).                                                                                    | `gymabc`                              |
 | **Benutzername**                          | Ihr SVWS-Benutzername.                                                                                                                                                                       |                                       |
 | **Kennwort**                              | Ihr SVWS-Kennwort.                                                                                                                                                                           |                                       |
 | **Zertifikat vertrauen (selbstsigniert)** | Nur in der Desktop-App. Nur ankreuzen, wenn der Server ein selbstsigniertes bzw. nicht öffentlich vertrautes Zertifikat verwendet (z. B. ein Schulserver im eigenen Netz).                   |                                       |
@@ -25,6 +25,22 @@ Zertifikat (siehe [Fehlerbehebung](14-fehlerbehebung.md#zertifikat-im-browser-ak
 Beginnt die Serveradresse mit `http://`, erscheint unter dem Feld der Hinweis **„Unverschlüsselte
 Verbindung“**. Das Kennwort wird dann bei jeder Anfrage lesbar übertragen. Verwenden Sie wenn
 möglich `https://`.
+
+## Datenbankschema wählen
+
+Sobald eine Serveradresse eingetragen ist und der Server antwortet, fragt SVWS Foto ihn nach seinen
+Datenbanken (ohne Anmeldung, kurz nach der letzten Eingabe). Dann wird aus dem Feld eine
+**Auswahlliste** mit Pfeil-Symbol:
+
+- Die Liste zeigt die **aktiven** Schemata des Servers; deaktivierte fehlen.
+- Ist Ihr zuletzt verwendetes Schema dabei, ist es vorgewählt.
+- **„Andere (manuell eingeben) …“** am Ende der Liste blendet das Textfeld ein, falls Ihr Schema
+  nicht aufgeführt ist. Steht ein vorbelegtes Schema nicht in der Liste, ist diese Auswahl schon
+  gesetzt und das Textfeld zeigt den Wert.
+- Ist der Server nicht erreichbar oder liefert er keine Liste, bleibt es beim **Textfeld**. Eine
+  Fehlermeldung erscheint dafür nicht.
+
+Ändern Sie die Serveradresse, wird die Liste neu geladen.
 
 ## Was beim Anmelden passiert
 
@@ -41,7 +57,9 @@ Schülerliste startet deshalb leer und füllt sich, sobald Sie
 ## Zugangsdaten merken
 
 Serveradresse, Datenbankschema und Benutzername werden nach erfolgreicher Anmeldung **gespeichert**
-und beim nächsten Start wieder vorausgefüllt. Das **Kennwort** kann nur die Desktop-App speichern,
+und beim nächsten Start wieder vorausgefüllt. Haben die SVWS-Tools eine Serveradresse oder ein
+Standard-Schema vorgegeben, gilt diese Vorgabe vor dem Gespeicherten
+([Kapitel 2](02-installation-start.md#als-teil-der-svws-tools)). Das **Kennwort** kann nur die Desktop-App speichern,
 und nur, wenn Sie das in den [Einstellungen](12-einstellungen.md#kennwort-merken) einschalten.
 
 Ein gemerktes Kennwort gehört zu genau dieser Verbindung. Ändern Sie Serveradresse,

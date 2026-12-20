@@ -207,3 +207,28 @@ describe('CredentialStorageService Einwilligungsart', () => {
     expect(await loadWith(wert)).toBe('auto');
   });
 });
+
+describe('CredentialStorageService.load mit SVWS-Tools-Vorbelegung', () => {
+  it('lässt Serveradresse und Schema der Tools vor den gespeicherten gelten', async () => {
+    const { service, settings } = setup();
+    await service.save({ ...complete, rememberPassword: false, password: null });
+    vi.stubGlobal('SVWS_TOOLS_CONFIG', { serverUrl: 'https://tools.test', schema: 'toolsschema' });
+
+    const loaded = await service.load();
+
+    expect(loaded).toMatchObject({
+      baseUrl: 'https://tools.test',
+      schema: 'toolsschema',
+      username: 'lehrer',
+    });
+    expect(settings.data.size).toBe(1);
+  });
+
+  it('gibt das gemerkte Kennwort nicht an einen anderen Server aus der Vorbelegung', async () => {
+    const { service } = setup();
+    await service.save(complete);
+    vi.stubGlobal('SVWS_TOOLS_CONFIG', { serverUrl: 'https://tools.test' });
+
+    expect((await service.load()).password).toBeNull();
+  });
+});

@@ -121,6 +121,14 @@ Klicken Sie auf das zugeordnete Foto **oder** die zugeordnete Zeile: Beide pulsi
 jeweils andere Bereich scrollt bei Bedarf zum Partner
 ([Kapitel 7](07-zuordnen.md#verknüpfung-sichtbar-machen)).
 
+## Falsches Schema oder Schema fehlt in der Liste
+
+Nach Eingabe der Serveradresse bietet die Anmeldung die Datenbanken des Servers als **Auswahlliste**
+an ([Kapitel 3](03-anmeldung.md#datenbankschema-wählen)). Deaktivierte Schemata sind nicht dabei.
+Fehlt Ihr Schema, wählen Sie **„Andere (manuell eingeben) …“** und tippen es ein. Erscheint gar
+keine Liste, ist der Server von der Anmeldung aus nicht erreichbar oder liefert keine Liste; das
+Textfeld funktioniert dann wie gewohnt. Auf Groß- und Kleinschreibung achten.
+
 ## Zugangsdaten werden nicht gemerkt
 
 Serveradresse, Schema und Benutzername werden nach erfolgreicher Anmeldung gespeichert. Das

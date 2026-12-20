@@ -15,6 +15,12 @@ async function readBody(req: IncomingMessage): Promise<unknown> {
   return text === '' ? undefined : (JSON.parse(text) as unknown);
 }
 
+/** Wie der SVWS-Server: Schemaliste ohne Anmeldung, mit Kennzeichen für deaktivierte Schemata. */
+function antworteSchemaListe(res: ServerResponse): void {
+  res.setHeader('Content-Type', 'application/json');
+  res.end(JSON.stringify([{ name: 'mockschule', isDefault: true, isDeactivated: false }]));
+}
+
 /** Beantwortet eine Anfrage an `/db/…`; alles andere geht an die nächste Middleware. */
 async function antworte(
   state: MockState,
@@ -71,7 +77,13 @@ export function mockSvws(): Plugin {
         return;
       }
       const state = loadMockState(join(server.config.root, 'dev', 'mock-svws'));
-      server.middlewares.use((req, res, next) => void antworte(state, req, res, next));
+      server.middlewares.use((req, res, next) => {
+        if (new URL(req.url ?? '/', 'http://mock.invalid').pathname === '/config/db/schemata') {
+          antworteSchemaListe(res);
+        } else {
+          void antworte(state, req, res, next);
+        }
+      });
       server.config.logger.info('Mock-SVWS aktiv: Schema mockschule, Benutzer admin, Kennwort admin.');
     },
   };

@@ -53,8 +53,11 @@ Verworfen:
   nichts.
 - `readSvwsToolsConfig` übernimmt nur eine `http(s)`-Adresse ohne Parameter und Fragment und ein
   Schema aus Buchstaben, Ziffern, `_`, `.` und `-`. Alles andere wird ignoriert.
-- Die Werte sind **nur Standardwerte** (`defaultConnection`): Hat der Anwender schon eine
-  Verbindung gespeichert, gilt diese. Benutzername und Kennwort werden nie vorbelegt.
+- Die Werte gelten **vor** einer gespeicherten Verbindung (`CredentialStorageService.load`), wie
+  in den anderen SVWS-Tools; ohne gespeicherte Verbindung liefert sie `defaultConnection`. Ein
+  gemerktes Kennwort wird nur geladen, wenn es zur danach geltenden Adresse gehört. Benutzername
+  und Kennwort werden nie vorbelegt. (Ursprünglich hatte Gespeichertes Vorrang; das führte dazu,
+  dass eine später vom IT-Dienstleister gesetzte Adresse wirkungslos blieb.)
 
 ## Konsequenzen
 

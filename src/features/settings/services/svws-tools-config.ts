@@ -3,7 +3,7 @@
  *
  * Wird SVWS Foto als Teil der SVWS-Tools ausgeliefert, bindet `index.html` die optionale Datei
  * `../start/svws-tools-config.js` ein. Sie setzt `window.SVWS_TOOLS_CONFIG = { serverUrl, schema }`.
- * Die Werte sind nur Vorbelegung: Gespeicherte oder eingegebene Werte haben Vorrang. Zugangsdaten
+ * Die Werte gelten vor gespeicherten; was der Anwender in der Maske ändert, gilt für die Anmeldung. Zugangsdaten
  * enthält die Datei nie. Fehlt sie, gibt es keine Vorbelegung.
  */
 export interface SvwsToolsConfig {

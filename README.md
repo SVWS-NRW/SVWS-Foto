@@ -74,7 +74,7 @@ npm run dev:mock
 ```
 
 Das startet denselben Dev-Server mit einem nachgebildeten SVWS-Server (nur Fantasiedaten).
-Anmelden mit Serveradresse `http://localhost:1420`, Schema `mockschule`, Benutzer `admin`,
+Anmelden mit Serveradresse `http://localhost:1420`, Schema `mockschule` (erscheint in der Auswahlliste), Benutzer `admin`,
 Kennwort `admin`. Beispielfotos zum Importieren liegen in `dev/mock-svws/import-beispiel/`. Der
 Mock ist nur im Modus `mock` aktiv und nie Teil des Builds.
 
@@ -246,7 +246,7 @@ npm run preview
 - Als Teil der SVWS-Tools liegt die Web-App unter `/app/foto/` des SVWS-Servers. Dort werden nur
   bestimmte Dateiendungen ausgeliefert; die Dateien der Gesichtserkennung enden deshalb alle auf
   `.js`. `index.html` bindet optional `../start/svws-tools-config.js` ein und übernimmt daraus
-  Serveradresse und Schema als Vorbelegung ([ADR 0018](docs/adr/0018-einbindung-svws-tools.md)).
+  Serveradresse und Schema als Vorgabe, die vor Gespeichertem gilt ([ADR 0018](docs/adr/0018-einbindung-svws-tools.md)).
 
 Anwenderseitig ist die Installation im [Handbuch, Kapitel 2](docs/handbuch/02-installation-start.md)
 beschrieben.

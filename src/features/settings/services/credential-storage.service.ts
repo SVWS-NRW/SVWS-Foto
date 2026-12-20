@@ -2,6 +2,7 @@ import type { SecretStorage, SettingsStorage } from '@/shared/platform/platform.
 import type { EinwilligungsartWahl } from '@/features/consent/services/consent.service';
 import type { StoredConnection } from '../types/connection.types';
 import { defaultConnection } from './default-connection';
+import { readSvwsToolsConfig } from './svws-tools-config';
 
 /** Schlüssel der Verbindungseinstellungen in der {@link SettingsStorage}. */
 const SETTINGS_KEY = 'svws-foto.connection';
@@ -39,7 +40,15 @@ export class CredentialStorageService {
     if (parsed === null) {
       return defaultConnection();
     }
-    return { ...parsed, password: await this.loadPassword(parsed) };
+    // Die Vorbelegung der SVWS-Tools gilt vor dem Gespeicherten. Das Kennwort
+    // wird erst danach geholt: Es gehört nur zur Verbindung, die wirklich gilt.
+    const tools = readSvwsToolsConfig();
+    const connection = {
+      ...parsed,
+      baseUrl: tools.serverUrl ?? parsed.baseUrl,
+      schema: tools.schema ?? parsed.schema,
+    };
+    return { ...connection, password: await this.loadPassword(connection) };
   }
 
   /**

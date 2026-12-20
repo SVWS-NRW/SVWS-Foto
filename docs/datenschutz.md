@@ -12,12 +12,12 @@ SVWS Foto ist ein Werkzeug, das Ihre Schule selbst betreibt. Es gibt keinen Dien
 
 - Alle Daten werden **lokal** verarbeitet, im Browser oder auf dem Gerät, auf dem Sie das Programm nutzen. Das gilt auch für das Zuschneiden, Verkleinern und die Gesichtserkennung.
 - Die **Gesichtserkennung** für den automatischen Zuschnitt läuft vollständig offline. Das dafür nötige Modell wird mit dem Programm ausgeliefert. Es werden keine Bilder an Dritte oder an einen Online-Dienst gesendet.
-- Fotos und Anmeldedaten verlassen das Gerät **ausschließlich in Richtung des SVWS-Servers, den Sie bei der Anmeldung angeben**. Die Verbindung zu diesem Server ist Sache Ihrer Schule und ihres Trägers.
+- Fotos und Anmeldedaten verlassen das Gerät **ausschließlich in Richtung des SVWS-Servers, den Sie bei der Anmeldung angeben**. Die Verbindung zu diesem Server ist Sache Ihrer Schule und ihres Trägers. Schon vor der Anmeldung fragt die Anmeldemaske diesen Server, ohne Zugangsdaten, nach der Liste seiner Datenbankschemata.
 - Es gibt **keine Telemetrie**, keine Nutzungsstatistik, keine Werbung und keine Einbindung externer Dienste, Schriften oder Skripte.
 
 ## Was auf dem Gerät gespeichert wird
 
-- **Einstellungen** (zum Beispiel Serveradresse, Schema, Benutzername, gewählte Einwilligungsart und Darstellung) liegen im lokalen Speicher des Browsers beziehungsweise der Desktop-Anwendung. Im Browser entfernen Sie sie über das Löschen der Websitedaten dieser Seite. In der Desktop-Anwendung löschen Sie den Anwendungsdaten-Ordner „SVWS Foto“ (Windows: `%APPDATA%\SVWS Foto`, Linux: `~/.config/SVWS Foto`).
+- **Einstellungen** (zum Beispiel Serveradresse, zuletzt verwendetes Schema, Benutzername, gewählte Einwilligungsart und Darstellung) liegen im lokalen Speicher des Browsers beziehungsweise der Desktop-Anwendung. Im Browser entfernen Sie sie über das Löschen der Websitedaten dieser Seite. In der Desktop-Anwendung löschen Sie den Anwendungsdaten-Ordner „SVWS Foto“ (Windows: `%APPDATA%\SVWS Foto`, Linux: `~/.config/SVWS Foto`).
 - Das **Kennwort** wird nur in der Desktop-Anwendung und nur dann gespeichert, wenn Sie dem ausdrücklich zustimmen. Es wird dann mit den Mitteln des Betriebssystems verschlüsselt abgelegt. Das Häkchen „Kennwort im sicheren Speicher dieses Computers merken“ in den Verbindungseinstellungen entfernt das gespeicherte Kennwort wieder; ebenso löscht der Anwendungsdaten-Ordner die Ablage. In der Web-App wird das Kennwort nie gespeichert; es bleibt nur für die Dauer der Sitzung im Arbeitsspeicher.
 - Fotos werden nicht dauerhaft auf dem Gerät aufbewahrt. Sie gelangen nur dorthin, wohin Sie sie selbst speichern, etwa in einen gewählten Ordner oder eine ZIP-Datei.
 
