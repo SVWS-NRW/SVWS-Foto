@@ -2,7 +2,7 @@
 //
 //   node scripts/check-openapi.mjs [pfad-oder-url]
 //
-// Standard ist https://release.svws-devops.de/openapi/server.json. Für jede Operation aus
+// Standard ist https://svws.release.svws-devops.de/openapi/server.json. Für jede Operation aus
 // src/shared/api/http/svws-operations.ts muss `/db/{schema}<pfad>` mit der Methode existieren;
 // Platzhalternamen dürfen abweichen, nur die Struktur zählt. Ausgegeben wird eine Tabelle
 // Operation -> Pfad -> Request-/Response-Schema. Exit-Code 1, wenn eine Operation fehlt.
@@ -11,7 +11,7 @@
 // Läuft nur lokal (braucht Netz), nicht in der CI.
 import { readFile } from 'node:fs/promises';
 
-const DEFAULT_SOURCE = 'https://release.svws-devops.de/openapi/server.json';
+const DEFAULT_SOURCE = 'https://svws.release.svws-devops.de/openapi/server.json';
 const SCHEMA_PREFIX = '/db/{schema}';
 const OPERATIONS_FILE = new URL('../src/shared/api/http/svws-operations.ts', import.meta.url);
 

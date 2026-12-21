@@ -12,7 +12,7 @@ generierter Client brächte viel ungenutzten Code ins Repository, und seine Type
 optional, sodass jede Stelle sie ohnehin noch einmal prüfen müsste.
 
 Maßstab für jeden Aufruf ist die veröffentlichte Spezifikation
-<https://release.svws-devops.de/openapi/server.json>. An einigen Stellen weicht das tatsächliche
+<https://svws.release.svws-devops.de/openapi/server.json>. An einigen Stellen weicht das tatsächliche
 Verhalten des Servers davon ab oder lässt Fragen offen; diese Stellen sind im Betrieb aufgefallen
 und müssen erhalten bleiben.
 
